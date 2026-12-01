@@ -48,6 +48,7 @@ import android.content.ComponentName
 import android.os.Build
 import android.widget.RemoteViews
 import com.example.myapplication.gold.GoldWidgetProvider
+import com.example.myapplication.tabs.Campaign
 
 class MainActivity : ComponentActivity() {
 
@@ -77,7 +78,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun MainScreen() {
     val tabs = listOf(
-        "Регистрация", "Вход", "Жуки", "Рекорды",
+        "Регистрация", "Вход", "Жуки", "Кампания", "Рекорды",
         "Правила", "Авторы", "Настройки"
     )
 
@@ -102,6 +103,15 @@ fun MainScreen() {
     }
 
     val currentPlayer = players.firstOrNull { it.id == currentPlayerId }
+    fun completeLevel(level: Int) {
+        val p = currentPlayer ?: return
+        scope.launch {
+            withContext(Dispatchers.IO) {
+                db.playerDao().update(p.withLevelDone(level))
+            }
+            refreshKey++
+        }
+    }
 
     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
         Column(
@@ -163,10 +173,18 @@ fun MainScreen() {
                             }
                         }
                     )
-                    3 -> Records(records = records)
-                    4 -> Rules()
-                    5 -> Authors()
-                    6 -> Settings(
+                    3 -> Campaign(
+                        player = currentPlayer,
+                        onStartLevel = { level ->
+                            // ВРЕМЕННО: заглушка, чтобы проверить открытие уровней.
+                            // Позже здесь будет запуск кампании из пакета campaign.
+                            completeLevel(level)
+                        }
+                    )
+                    4 -> Records(records = records)
+                    5 -> Rules()
+                    6 -> Authors()
+                    7 -> Settings(
                         currentSet = settings,
                         onSettingsChange = { settings = it }
                     )
