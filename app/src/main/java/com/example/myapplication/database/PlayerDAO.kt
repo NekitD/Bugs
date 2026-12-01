@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
 import com.example.myapplication.data.PlayerEntity
 
@@ -11,6 +12,9 @@ import com.example.myapplication.data.PlayerEntity
 interface PlayerDao {
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insert(player: PlayerEntity): Long
+
+    @Update
+    suspend fun update(player: PlayerEntity)
 
     @Query("SELECT * FROM players ORDER BY name")
     fun observeAll(): Flow<List<PlayerEntity>>
