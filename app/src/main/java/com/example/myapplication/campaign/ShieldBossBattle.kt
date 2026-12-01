@@ -21,7 +21,7 @@ class ShieldBossBattle(config: LevelConfig) : BossBattle(config) {
     private val shieldCapacity = 12
     private val minionsPerWave = 12
     private val minionSpawnInterval = 0.35f
-    private val minionSize = 80f
+    private val minionSize = 100f
     private val minionDamage = 1
     private val bossVelocity = Offset(90f, 70f)
 

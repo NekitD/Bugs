@@ -39,8 +39,8 @@ object Campaign {
             hint = "Босс маленький и очень быстрый: каждый тап по нему отнимает 1 HP. " +
                     "Зелёные кружки лечат босса на 1 HP, не задевайте их!",
             timeLimit = 45f,
-            bossMaxHp = 75,
-            bossSize = 140f,
+            bossMaxHp = 60,
+            bossSize = 170f,
             bossImage = R.drawable.golden,
             background = R.drawable.cback2
         )
