@@ -143,21 +143,6 @@ fun CampaignBattleScreen(
                     color = Color(0xFFD32F2F),
                     trackColor = Color(0xFFBDBDBD)
                 )
-                if (inBattle && uiState.shieldMax > 0) {
-                    if (uiState.shield > 0) {
-                        Text(
-                            text = "Щит: ${uiState.shield} / ${uiState.shieldMax} — бейте по боссу!",
-                            color = Color(0xFF1976D2),
-                            fontWeight = FontWeight.Bold
-                        )
-                    } else {
-                        Text(
-                            text = "Щит пробит! Бейте жучков!",
-                            color = Color(0xFFE65100),
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                }
             }
 
             // Поле

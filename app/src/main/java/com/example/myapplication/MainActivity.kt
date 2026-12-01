@@ -48,7 +48,11 @@ import android.content.ComponentName
 import android.os.Build
 import android.widget.RemoteViews
 import com.example.myapplication.gold.GoldWidgetProvider
-import com.example.myapplication.tabs.Campaign
+import com.example.myapplication.tabs.CampaignTab
+import android.widget.Toast
+import com.example.myapplication.campaign.Campaign
+import com.example.myapplication.campaign.CampaignBattleScreen
+
 
 class MainActivity : ComponentActivity() {
 
@@ -78,8 +82,8 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun MainScreen() {
     val tabs = listOf(
-        "Регистрация", "Вход", "Жуки", "Кампания", "Рекорды",
-        "Правила", "Авторы", "Настройки"
+        "Регистрация", "Вход", "Жуки", "Кампания", "Правила",
+        "Рекорды", "Авторы", "Настройки"
     )
 
     val context = LocalContext.current
@@ -94,6 +98,8 @@ fun MainScreen() {
     var players by remember { mutableStateOf<List<PlayerEntity>>(emptyList()) }
     var records by remember { mutableStateOf<List<RecordRow>>(emptyList()) }
     var refreshKey by remember { mutableIntStateOf(0) }
+
+    var activeLevel by remember { mutableStateOf<Int?>(null) }
 
     LaunchedEffect(refreshKey) {
         withContext(Dispatchers.IO) {
@@ -173,16 +179,29 @@ fun MainScreen() {
                             }
                         }
                     )
-                    3 -> Campaign(
-                        player = currentPlayer,
-                        onStartLevel = { level ->
-                            // ВРЕМЕННО: заглушка, чтобы проверить открытие уровней.
-                            // Позже здесь будет запуск кампании из пакета campaign.
-                            completeLevel(level)
+                    3 -> {
+                        val level = activeLevel
+                        if (level == null) {
+                            CampaignTab(
+                                player = currentPlayer,
+                                onStartLevel = { l ->
+                                    if (l in Campaign.implementedLevels) {
+                                        activeLevel = l
+                                    } else {
+                                        Toast.makeText(context, "Уровень пока в разработке", Toast.LENGTH_SHORT).show()
+                                    }
+                                }
+                            )
+                        } else {
+                            CampaignBattleScreen(
+                                level = level,
+                                onFinished = { won -> if (won) completeLevel(level) },
+                                onExit = { activeLevel = null }
+                            )
                         }
-                    )
-                    4 -> Records(records = records)
-                    5 -> Rules()
+                    }
+                    4 -> Rules()
+                    5 -> Records(records = records)
                     6 -> Authors()
                     7 -> Settings(
                         currentSet = settings,
