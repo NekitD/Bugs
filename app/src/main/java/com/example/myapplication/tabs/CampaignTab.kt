@@ -32,7 +32,7 @@ private val DoneColor = Color(0xFF2E7D32)
 private val LockedColor = Color(0xFF9E9E9E)
 
 @Composable
-fun Campaign(
+fun CampaignTab(
     player: PlayerEntity?,
     onStartLevel: (Int) -> Unit,
     modifier: Modifier = Modifier
@@ -70,7 +70,6 @@ fun Campaign(
                     onClick = { onStartLevel(level) }
                 )
                 if (level < 3) {
-                    // Соединитель между звеньями: цветной, если текущий уровень пройден
                     Box(
                         modifier = Modifier
                             .padding(start = 33.dp)
