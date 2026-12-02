@@ -52,6 +52,7 @@ import com.example.myapplication.tabs.CampaignTab
 import android.widget.Toast
 import com.example.myapplication.campaign.Campaign
 import com.example.myapplication.campaign.CampaignBattleScreen
+import androidx.compose.runtime.saveable.rememberSaveable
 
 
 class MainActivity : ComponentActivity() {
@@ -93,13 +94,14 @@ fun MainScreen() {
     val pagerState = rememberPagerState(pageCount = { tabs.size })
 
     var settings by remember { mutableStateOf(SettingsData()) }
-    var currentPlayerId by remember { mutableStateOf<Long?>(null) }
+    var currentPlayerId by rememberSaveable { mutableStateOf<Long?>(null) }
+
 
     var players by remember { mutableStateOf<List<PlayerEntity>>(emptyList()) }
     var records by remember { mutableStateOf<List<RecordRow>>(emptyList()) }
     var refreshKey by remember { mutableIntStateOf(0) }
 
-    var activeLevel by remember { mutableStateOf<Int?>(null) }
+    var activeLevel by rememberSaveable { mutableStateOf<Int?>(null) }
 
     LaunchedEffect(refreshKey) {
         withContext(Dispatchers.IO) {
