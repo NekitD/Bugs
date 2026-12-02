@@ -46,15 +46,15 @@ abstract class BossBattle(val config: LevelConfig) {
         checkEnd()
     }
 
-    protected fun damageBoss(amount: Int) {
+    fun damageBoss(amount: Int) {
         bossHp = (bossHp - amount).coerceAtLeast(0)
     }
 
-    protected fun healBoss(amount: Int) {
+    fun healBoss(amount: Int) {
         bossHp = (bossHp + amount).coerceAtMost(config.bossMaxHp)
     }
 
-    protected fun keepSpeed(bug: Bug) {
+    fun keepSpeed(bug: Bug) {
         val cur = hypot(bug.velocity.x, bug.velocity.y)
         val base = hypot(bug.baseVelocity.x, bug.baseVelocity.y)
         if (cur > 0.001f) bug.velocity = bug.velocity * (base / cur)
