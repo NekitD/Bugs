@@ -60,9 +60,9 @@ abstract class BossBattle(val config: LevelConfig) {
         if (cur > 0.001f) bug.velocity = bug.velocity * (base / cur)
     }
 
-    protected abstract fun onStart(bounds: Size)
-    protected abstract fun updateMechanics(dsec: Float, bounds: Size)
-    protected abstract fun handleTap(tap: Offset)
+    abstract fun onStart(bounds: Size)
+    abstract fun updateMechanics(dsec: Float, bounds: Size)
+    abstract fun handleTap(tap: Offset)
 
     private fun checkEnd() {
         if (bossHp <= 0) {
